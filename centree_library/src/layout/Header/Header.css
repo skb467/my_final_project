@@ -1,0 +1,7 @@
+.shown {
+    display: block;
+}
+
+.notshown {
+    display: none !important;
+}

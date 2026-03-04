@@ -1,0 +1,20 @@
+<%- include('./layouts/head') %>
+    <main>
+        <div class="container-fluid px-4">
+            <h1 class="mt-4 mb-4">Profile</h1>
+           <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5">
+                    <img src="<%= me.profimg[0].url%>" alt="" height="300px" width="300px">
+                </div>
+                <div class="col-lg-8">
+                    <p class="fs-5"><strong>Name:</strong> <%= me.fname%> <%= me.lname%></p>
+                    <p class="fs-5"><strong>E-Mail:</strong> <%= me.mail%></p>
+                    <p class="fs-5"><strong>UserId:</strong> <%= me.userid%></p>
+                    <a href="/admin/editprofile/<%= me._id %>" class="btn btn-primary">Edit Profile</a>
+                </div>
+            </div>
+           </div>
+        </div>
+    </main>
+    <%- include('./layouts/foot') %>

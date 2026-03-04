@@ -1,0 +1,61 @@
+<%- include('./layouts/head') %>
+    <main>
+        <div class="container-fluid px-4">
+            <h1 class="mt-4 mb-4">Users</h1>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-table me-1"></i>
+                    User Table
+                </div>
+                <div class="card-body">
+                    <table id="datatablesSimple">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>User Id</th>
+                                <th>Image</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tfoot>
+                            <tr class="text-center">
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>User Id</th>
+                                <th>Image</th>
+                                <th>Action</th>
+                            </tr>
+                        </tfoot>
+                        <tbody>
+                            <% user.map((item, index)=> {%>
+                                <tr>
+                                    <td>
+                                        <%= item.fname %>
+                                            <%= item.lname %>
+                                    </td>
+                                    <td>
+                                        <%= item.mail %>
+                                    </td>
+                                    <td>
+                                        <%= item.userid %>
+                                    </td>
+                                    <td>
+                                        <img src="<%= item.profimg[0].url %>" alt="" height="50px"  width="50px">
+                                    </td>
+                                    <td>
+                                        <a href="/admin/changeuserstatus/<%= item._id %>" class="btn btn-info">
+                                            <%= item.isActive ? 'Inactive' : 'Active' %>
+                                        </a>
+                                        <a href="/admin/deleteuser/<%= item._id %>" class="btn btn-danger">Delete</a>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+    <%- include('./layouts/foot') %>

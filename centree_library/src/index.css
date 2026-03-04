@@ -1,0 +1,43 @@
+@font-face {
+  font-family: lora-italic;
+  src: url('../public/asset/font/Lora/Lora-Italic-VariableFont_wght.ttf');
+}
+
+@font-face {
+  font-family: lora;
+  src: url('../public/asset/font/Lora/static/Lora-Regular.ttf');
+}
+
+@font-face {
+  font-family: lora-roman;
+  src: url('../public/asset/font/Lora/Lora-VariableFont_wght.ttf');
+}
+
+@font-face {
+  font-family: nunitoSans;
+  src: url('../public/asset/font/nunitoSans/NunitoSans-VariableFont_YTLC\,opsz\,wdth\,wght.ttf');
+}
+
+
+@font-face {
+  font-family: myriad;
+  src: url('../public/asset/font/myriad/MYRIADPRO-REGULAR.OTF');
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+a {
+  text-decoration: none !important;
+}

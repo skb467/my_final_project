@@ -1,0 +1,38 @@
+<%- include('./layouts/head') %>
+    <main>
+        <div class="container-fluid px-4">
+            <h1 class="mt-4 mb-4">Add Book</h1>
+            <form action="/admin/addingbook" method="POST" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="name">
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Author</label>
+                    <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="author">
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Price</label>
+                    <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="price">
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Genre</label>
+                    <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="genre">
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Publisher</label>
+                    <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="publisher">
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Description</label>
+                    <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="description">
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Upload Image</label>
+                    <input type="file" id="exampleInputEmail1" class="form-control" name="image">
+                </div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+        </div>
+    </main>
+    <%- include('./layouts/foot') %>

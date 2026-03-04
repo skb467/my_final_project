@@ -1,0 +1,52 @@
+<%- include('./layouts/head') %>
+    <main>
+        <div class="container-fluid px-4">
+            <h1 class="mt-4 mb-4">Edit Book</h1>
+            <form action="/admin/editingbook" method="POST" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp"
+                        name="name" value="<%=book.name%>">
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Author</label>
+                    <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp"
+                        name="author" value="<%=book.author%>">
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Price</label>
+                    <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp"
+                        name="price" value="<%=book.price%>">
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Genre</label>
+                    <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp"
+                        name="genre" value="<%=book.genre%>">
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Publisher</label>
+                    <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp"
+                        name="publisher" value="<%=book.publisher%>">
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Description</label>
+                    <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp"
+                        name="description" value="<%=book.description%>">
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Upload Image</label>
+                    <input type="file" id="exampleInputEmail1" class="form-control" name="image">
+                </div>
+                <div class="d-flex gap-5 mb-3">
+                    <% book.image.map(imgs=> { %>
+                        <div>
+                            <img src="<%= imgs.url %>" alt="" width="300px" height="250px">
+                        </div>
+                        <% }) %>
+                </div>
+                <input type="hidden" name="updateid" value="<%=book._id%>">
+                <button type="submit" class="btn btn-primary">Update</button>
+            </form>
+        </div>
+    </main>
+    <%- include('./layouts/foot') %>

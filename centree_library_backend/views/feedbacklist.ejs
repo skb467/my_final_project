@@ -1,0 +1,64 @@
+<%- include('./layouts/head') %>
+            <main>
+                <div class="container-fluid px-4">
+                    <h1 class="mt-4 mb-4">Feedbacks</h1>
+                   
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="fas fa-table me-1"></i>
+                            Feedback Table
+                        </div>
+                        <div class="card-body">
+                            <table id="datatablesSimple">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>E Mail</th>
+                                        <th>Phone No.</th>
+                                        <th>Subject</th>
+                                        <th>Message</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tfoot>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>E Mail</th>
+                                        <th>Phone No.</th>
+                                        <th>Subject</th>
+                                        <th>Message</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </tfoot>
+                                <tbody>
+                                    <% feedback.map((item, index)=> {%>
+                                        <tr>
+                                            <td>
+                                                <%= item.fbname %>
+                                            </td>
+                                            <td>
+                                                <%= item.fbmail %>
+                                            </td>
+                                            <td>
+                                                <%= item.fbphone %>
+                                            </td>
+                                            <td>
+                                                <%= item.fbsub %>
+                                            </td>
+                                            <td>
+                                                <%= item.fbmessage %>
+                                            </td>
+                                            <td>
+                                                <a href="/admin/deletefeedback/<%= item._id %>"
+                                                    class="btn btn-danger">Delete</a>
+                                            </td>
+                                        </tr>
+                                        <% }) %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <%- include('./layouts/foot') %>
+          

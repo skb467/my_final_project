@@ -1,0 +1,65 @@
+<%- include('./layouts/head') %>
+    <main>
+        <div class="container-fluid px-4">
+            <h1 class="mt-4 mb-4">Books</h1>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-table me-1"></i>
+                    Book table
+                </div>
+                <div class="card-body">
+                    <table id="datatablesSimple">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Author</th>
+                                <th>Publisher</th>
+                                <th>Genre</th>
+                                <th>Price</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tfoot>
+                            <tr class="text-center">
+                                <th>Name</th>
+                                <th>Author</th>
+                                <th>Publisher</th>
+                                <th>Genre</th>
+                                <th>Price</th>
+                                <th>Action</th>
+                            </tr>
+                        </tfoot>
+                        <tbody>
+                            <% book.map((item, index)=> {%>
+                                <tr>
+                                    <td>
+                                        <%= item.name %>
+                                    </td>
+                                    <td>
+                                        <%= item.author %>
+                                    </td>
+                                    <td>
+                                        <%= item.publisher %>
+                                    </td>
+                                    <td>
+                                        <%= item.genre %>
+                                    </td>
+                                    <td>
+                                        <%= item.price %>
+                                    </td>
+                                    <td><a href="/admin/editbook/<%= item._id %>" class="btn btn-success">Edit</a>
+                                        <a href="/admin/changebookstatus/<%= item._id %>" class="btn btn-info">
+                                            <%= item.isActive ? 'Unpublish' : 'Publish' %>
+                                        </a>
+                                        <a href="/admin/deletebook/<%= item._id %>" class="btn btn-danger">Delete</a>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+    <%- include('./layouts/foot') %>
